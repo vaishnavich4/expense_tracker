@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Expense - ExpenseIQ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #f4f6fb;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #0a0e27, #1a1a40);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.3);
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .navbar-brand h1 {
+            font-size: 22px;
+            font-weight: 800;
+            color: #ffa000;
+        }
+
+        .navbar-links a {
+            color: #ccc;
+            text-decoration: none;
+            margin-left: 5px;
+            font-size: 14px;
+            padding: 8px 15px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .navbar-links a:hover {
+            background: rgba(255,160,0,0.2);
+            color: #ffa000;
+        }
+
+        .navbar-links a.active {
+            background: #ffa000;
+            color: white;
+        }
+
+        .navbar-links .btn-logout {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            margin-left: 10px;
+        }
+
+        .navbar-links .btn-logout:hover {
+            background: #c62828;
+            color: white;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .page-header {
+            margin-bottom: 25px;
+        }
+
+        .page-header h2 {
+            color: #0a0e27;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .page-header p {
+            color: #888;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .form-box {
+            background: white;
+            border-radius: 12px;
+            padding: 35px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 13px 15px;
+            border: 2px solid #e8e8e8;
+            border-radius: 10px;
+            font-size: 15px;
+            outline: none;
+            transition: all 0.3s;
+            color: #333;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #ff6f00;
+            box-shadow: 0 0 0 3px rgba(255,111,0,0.1);
+        }
+
+        .form-group textarea {
+            height: 110px;
+            resize: vertical;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #ff6f00, #ffa000);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255,111,0,0.4);
+        }
+
+        .btn-back {
+            display: inline-block;
+            margin-top: 15px;
+            color: #ff6f00;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .btn-back:hover {
+            text-decoration: underline;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #aaa;
+            font-size: 13px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="navbar-brand">
+            <span>💼</span>
+            <h1>ExpenseIQ</h1>
+        </div>
+        <div class="navbar-links">
+            <a href="/dashboard">📊 Dashboard</a>
+            <a href="/expenses">📋 Expenses</a>
+            <a href="/add" class="active">➕ Add Expense</a>
+            <a href="/logout" class="btn-logout">🚪 Logout</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="page-header">
+            <h2>➕ Add New Expense</h2>
+            <p>Record a new expense entry to keep track of your spending</p>
+        </div>
+
+        <div class="form-box">
+            <form method="POST">
+                <div class="form-group">
+                    <label>Category</label>
+                    <select name="category" required>
+                        <option value="">-- Select Category --</option>
+                        <option value="Food">🍔 Food</option>
+                        <option value="Transport">🚗 Transport</option>
+                        <option value="Shopping">🛍️ Shopping</option>
+                        <option value="Entertainment">🎬 Entertainment</option>
+                        <option value="Health">💊 Health</option>
+                        <option value="Education">📚 Education</option>
+                        <option value="Bills">💡 Bills</option>
+                        <option value="Other">📦 Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Amount (₹)</label>
+                    <input type="number" name="amount"
+                        placeholder="Enter amount" min="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Date</label>
+                    <input type="date" name="date" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea name="description"
+                        placeholder="Enter a brief description of this expense..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">➕ Add Expense</button>
+            </form>
+
+            <a href="/expenses" class="btn-back">← Back to Expenses</a>
+        </div>
+
+        <div class="footer">
+            © 2024 ExpenseIQ — Smart Expense Management Platform
+        </div>
+    </div>
+
+    <script>
+        const dateInput = document.querySelector('input[type="date"]');
+        if (dateInput) {
+            const today = new Date().toISOString().split('T')[0];
+            dateInput.value = today;
+        }
+    </script>
+</body>
+</html>
